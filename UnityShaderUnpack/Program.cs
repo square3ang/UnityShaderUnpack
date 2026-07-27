@@ -100,11 +100,15 @@ string decompressedShaderString = Encoding.UTF8.GetString(decompressedShader);
 File.WriteAllText("decompressed_shader.glsl", decompressedShaderString);
 string[] splitted = decompressedShaderString.Split("PIXELSNAP_ON")[0].Split('\n');
 
-int depth = 0;
+var depth = 0;
 var cache = "";
 var vertexShader = false;
 var fragmentShader = false;
 var writeIgnore = false;
+
+var vertCount = 0;
+var fragCount = 0;
+
 foreach (var s in splitted)
 {
     if (s.Contains("#ifdef VERTEX"))
@@ -135,14 +139,14 @@ foreach (var s in splitted)
     if (depth == 0 && vertexShader)
     {
         Console.WriteLine("Vertex shader found, writing to file...");
-        File.WriteAllText($"shader.vert", cache);
+        File.WriteAllText($"shader{vertCount++}.vert", cache);
         cache = "";
         vertexShader = false;
     }
     if (depth == 0 && fragmentShader)
     {
         Console.WriteLine("Fragment shader found, writing to file...");
-        File.WriteAllText($"shader.frag", cache);
+        File.WriteAllText($"shader{vertCount++}.frag", cache);
         cache = "";
         fragmentShader = false;
     }
