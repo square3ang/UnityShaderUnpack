@@ -5,7 +5,7 @@ using LZ4;
 
 Directory.CreateDirectory("Decompressed");
 
-foreach (var file in new DirectoryInfo("Shaders").GetFiles("*.asset"))
+foreach (var file in new DirectoryInfo("Shader").GetFiles("*.asset"))
 {
     var txt = string.Join('\n',
         File.ReadAllText(file.FullName).Replace("%TAG !u! tag:unity3d.com,2011:", "").Split('\n')[3..]);
