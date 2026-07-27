@@ -5,6 +5,8 @@ using LZ4;
 
 Directory.CreateDirectory("Decompressed");
 
+const bool SPLIT = false;
+
 foreach (var file in new DirectoryInfo("Shader").GetFiles("*.asset"))
 {
     var txt = string.Join('\n',
@@ -107,6 +109,11 @@ foreach (var file in new DirectoryInfo("Shader").GetFiles("*.asset"))
 // make the byte string
     string decompressedShaderString = Encoding.UTF8.GetString(decompressedShader);
     File.WriteAllText($"Decompressed/decompressed_{file.Name[..^6]}.glsl", decompressedShaderString);
+    if (!SPLIT)
+    {
+        Console.WriteLine("Skipping Splitting");
+        continue;
+    }
     string[] splitted = decompressedShaderString.Split("PIXELSNAP_ON")[0].Split('\n');
 
     var depth = 0;
