@@ -3,6 +3,8 @@
 using System.Text;
 using LZ4;
 
+Directory.CreateDirectory("Decompressed");
+
 foreach (var file in new DirectoryInfo("Shaders").GetFiles("*.asset"))
 {
     var txt = string.Join('\n',
@@ -104,7 +106,7 @@ foreach (var file in new DirectoryInfo("Shaders").GetFiles("*.asset"))
 
 // make the byte string
     string decompressedShaderString = Encoding.UTF8.GetString(decompressedShader);
-    File.WriteAllText($"decompressed_{file.Name[..^6]}.glsl", decompressedShaderString);
+    File.WriteAllText($"Decompressed/decompressed_{file.Name[..^6]}.glsl", decompressedShaderString);
     string[] splitted = decompressedShaderString.Split("PIXELSNAP_ON")[0].Split('\n');
 
     var depth = 0;
@@ -147,7 +149,7 @@ foreach (var file in new DirectoryInfo("Shaders").GetFiles("*.asset"))
         if (depth == 0 && vertexShader)
         {
             Console.WriteLine("Vertex shader found, writing to file...");
-            File.WriteAllText($"{file.Name[..^6]}{vertCount++}.vert", cache);
+            File.WriteAllText($"Decompressed/{file.Name[..^6]}{vertCount++}.vert", cache);
             cache = "";
             vertexShader = false;
         }
@@ -155,7 +157,7 @@ foreach (var file in new DirectoryInfo("Shaders").GetFiles("*.asset"))
         if (depth == 0 && fragmentShader)
         {
             Console.WriteLine("Fragment shader found, writing to file...");
-            File.WriteAllText($"{file.Name[..^6]}{vertCount++}.frag", cache);
+            File.WriteAllText($"Decompressed/{file.Name[..^6]}{vertCount++}.frag", cache);
             cache = "";
             fragmentShader = false;
         }
